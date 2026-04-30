@@ -1,0 +1,64 @@
+MODELO DEL SISTEMA DE CLINICA
+
+1. Clase Persona
+Atributos:
+- nombre
+- edad
+- genero
+- identificacion
+
+Metodo:
+- mostrarInformacion(): muestra los datos de la persona.
+
+2. Clase Paciente
+Hereda de:
+- Persona
+
+Atributo adicional:
+- historialMedico: guarda motivos y detalles medicos del paciente.
+
+Metodos:
+- agregarHistorial(motivo, detalles): agrega informacion al historial.
+- mostrarHistorial(): muestra el historial medico.
+
+3. Clase Doctor
+Hereda de:
+- Persona
+
+Atributos adicionales:
+- especialidad
+- numeroDeLicencia
+- pacientes
+
+Metodos:
+- agregarPaciente(paciente): asigna un paciente al doctor.
+- mostrarPacientes(): muestra los pacientes asignados.
+
+4. Clase Cita
+Atributos:
+- paciente
+- doctor
+- fecha
+- hora
+- motivo
+
+Metodos:
+- detallesCita(): muestra la informacion completa de la cita.
+- cambiarFechaHora(nuevaFecha, nuevaHora): modifica la fecha y hora.
+
+RELACIONES ENTRE CLASES
+
+- Paciente hereda de Persona.
+- Doctor hereda de Persona.
+- Doctor tiene una lista de pacientes.
+- Cita se relaciona con un Paciente y con un Doctor.
+
+DIAGRAMA TEXTUAL
+
+Persona
+  |-- Paciente
+  |-- Doctor
+
+Doctor ---- tiene ----> Paciente
+Cita ---- usa ----> Paciente
+Cita ---- usa ----> Doctor
